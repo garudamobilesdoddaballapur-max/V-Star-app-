@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>V star | Premium Experience</title>
+    <!-- Premium Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --dark-gold: #996515;
+            --black: #0a0a0a;
+            --light-black: #1a1a1a;
+            --white: #ffffff;
+            --gradient-gold: linear-gradient(135deg, #D4AF37 0%, #f7ef8a 50%, #996515 100%);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background-color: var(--black); color: var(--white); overflow-x: hidden; display: flex; justify-content: center; min-height: 100vh; }
+        
+        .container { width: 100%; max-width: 450px; padding: 20px; text-align: center; }
+        .hidden { display: none; }
+        
+        /* Typography */
+        .logo { font-family: 'Playfair Display', serif; font-size: 3.5rem; letter-spacing: 5px; margin-bottom: 5px; background: var(--gradient-gold); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .gold-text { color: var(--gold); }
+        
+        /* Cards & Buttons */
+        .card { background: var(--light-black); border: 1px solid var(--gold); padding: 25px; border-radius: 15px; margin: 20px 0; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .gold-btn { background: var(--gradient-gold); color: black; border: none; padding: 15px 20px; font-weight: 600; text-transform: uppercase; border-radius: 30px; cursor: pointer; width: 100%; margin-top: 15px; transition: 0.3s; }
+        .gold-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+        
+        /* Form Inputs */
+        input, select { width: 100%; padding: 12px; margin: 10px 0; background: #222; border: 1px solid #444; color: white; border-radius: 8px; }
+        input:focus { border-color: var(--gold); outline: none; }
+
+        /* Social Links */
+        .social-links { display: flex; justify-content: space-around; margin: 15px 0; gap: 10px; }
+        .social-links a { color: var(--gold); text-decoration: none; font-size: 0.7rem; border: 1px solid var(--gold); padding: 10px 5px; border-radius: 5px; flex: 1; }
+        .social-links a.clicked { background: var(--gold); color: black; }
+
+        /* T&C List */
+        .terms-list { text-align: left; font-size: 0.85rem; line-height: 1.8; }
+        .terms-list li { list-style: none; margin-bottom: 8px; }
+        .terms-list li::before { content: "✓ "; color: var(--gold); font-weight: bold; }
+
+        /* Animations */
+        .screen { animation: fadeIn 0.5s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- SCREEN 1: WELCOME & LOCATION -->
+        <div id="scr-1" class="screen">
+            <div class="logo">V star</div>
+            <p style="letter-spacing: 2px; font-size: 0.9rem; color: #888;">PREMIUM ACCESS</p>
+            <div style="margin-top: 60px;">
+                <button class="gold-btn" onclick="requestLocation()">Grant Location Access</button>
+                <p id="loc-status" style="font-size: 0.75rem; margin-top: 12px; color: #666;"></p>
+            </div>
+            <div id="age-area" class="hidden">
+                <div class="card" style="margin-top: 40px;">
+                    <p>Age Verification</p>
+                    <button class="gold-btn" onclick="next(2)">I am 18 or Older</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SCREEN 2: TERMS AND CONDITIONS -->
+        <div id="scr-2" class="screen hidden">
+            <h2 class="gold-text">Terms & Conditions</h2>
+            <div class="card">
+                <ul class="terms-list">
+                    <li>One person one sub/day.</li>
+                    <li>Double payment return guaranteed within 24hrs.</li>
+                    <li>GST bill mandatory for all users.</li>
+                    <li>1 year warranty on all services.</li>
+                </ul>
+                <button class="gold-btn" onclick="next(3)">Accept & Continue</button>
+            </div>
+        </div>
+
+        <!-- SCREEN 3: CUSTOMER FORM -->
+        <div id="scr-3" class="screen hidden">
+            <h2 class="gold-text">Customer Registration</h2>
+            <div class="card">
+                <input type="text" id="form-name" placeholder="Full Name">
+                <input type="tel" id="form-mobile" placeholder="Mobile Number (10 Digits)">
+                <input type="text" id="form-addr" placeholder="Full Address">
+                <select id="form-type">
+                    <option value="New Customer">New Customer</option>
+                    <option value="Old Customer">Old Customer</option>
+                </select>
+                <button class="gold-btn" onclick="validateForm()">Save & Proceed</button>
+            </div>
+        </div>
+
+        <!-- SCREEN 4: SOCIAL MEDIA -->
+        <div id="scr-4" class="screen hidden">
+            <h2 class="gold-text">Mandatory Subscribe</h2>
+            <p style="font-size: 0.8rem; margin: 10px 0;">Click all three to unlock payment</p>
+            <div class="social-links">
+                <a href="https://facebook.com" target="_blank" onclick="markSocial(this)">FACEBOOK</a>
+                <a href="https://youtube.com" target="_blank" onclick="markSocial(this)">YOUTUBE</a>
+                <a href="https://instagram.com" target="_blank" onclick="markSocial(this)">INSTAGRAM</a>
+            </div>
+            <button class="gold-btn" id="social-next" disabled onclick="next(5)">Proceed to Payment</button>
+        </div>
+
+        <!-- SCREEN 5: PAYMENT POSTER -->
+        <div id="scr-5" class="screen hidden">
+            <div class="card" style="border: 2px solid var(--gold); background: radial-gradient(circle, #1a1a1a 0%, #000 100%);">
+                <div class="logo" style="font-size: 1.5rem;">V star</div>
+                <p>Premium Subscription</p>
+                <h1 style="font-size: 4rem; margin: 20px 0;" class="gold-text">₹999</h1>
+                <p style="font-size: 0.8rem; color: #888; margin-bottom: 20px;">Secure UPI Transaction</p>
+                <button class="gold-btn" onclick="initiateUPI()">PAY 999 NOW</button>
+            </div>
+        </div>
+
+        <!-- SCREEN 6: SUCCESS -->
+        <div id="scr-6" class="screen hidden">
+            <div class="card">
+                <div style="font-size: 4rem;">✅</div>
+                <h2 class="gold-text">Congratulations!</h2>
+                <p style="margin: 15px 0;">Your payment is being processed. Your details have been recorded.</p>
+                <p style="font-size: 0.8rem; color: var(--gold);">Gift Status: Processing...</p>
+                <button class="gold-btn" onclick="location.reload()">Return Home</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- CONFIGURATION ---
+        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxDNP_npIoLGjkXriJijjs9odMppUQq_2LY5KP9DGYrPBHBQouEG7F8nAYXlK-s_sDjBg/exec";
+        const UPI_ID = "Viju780@ybl";
+        const AMOUNT = "999";
+
+        let userData = {
+            name: "",
+            mobile: "",
+            address: "",
+            location: "Not Granted",
+            userType: "",
+            loginCount: localStorage.getItem('vstar_logins') || 0,
+            status: "Pending"
+        };
+
+        // Track Login Count
+        window.onload = () => {
+            let count = parseInt(userData.loginCount) + 1;
+            localStorage.setItem('vstar_logins', count);
+            userData.loginCount = count;
+        };
+
+        function next(id) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.add('hidden'));
+            document.getElementById('scr-' + id).classList.remove('hidden');
+            window.scrollTo(0,0);
+        }
+
+        function requestLocation() {
+            const statusText = document.getElementById('loc-status');
+            statusText.innerText = "Accessing GPS...";
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    (pos) => {
+                        userData.location = `${pos.coords.latitude}, ${pos.coords.longitude}`;
+                        statusText.innerText = "Location Verified ✓";
+                        statusText.style.color = "#D4AF37";
+                        document.getElementById('age-area').classList.remove('hidden');
+                    },
+                    () => {
+                        alert("Please enable Location to proceed with V star.");
+                        statusText.innerText = "Location Denied.";
+                    }
+                );
+            }
+        }
+
+        function validateForm() {
+            userData.name = document.getElementById('form-name').value;
+            userData.mobile = document.getElementById('form-mobile').value;
+            userData.address = document.getElementById('form-addr').value;
+            userData.userType = document.getElementById('form-type').value;
+
+            if (userData.name.length < 3 || userData.mobile.length < 10) {
+                alert("Please enter valid Name and Mobile Number");
+                return;
+            }
+            next(4);
+        }
+
+        let socialCount = 0;
+        function markSocial(el) {
+            if (!el.classList.contains('clicked')) {
+                el.classList.add('clicked');
+                socialCount++;
+            }
+            if (socialCount >= 3) {
+                document.getElementById('social-next').disabled = false;
+            }
+        }
+
+        async function sendToSheet(payStatus) {
+            userData.status = payStatus;
+            try {
+                // Using 'no-cors' for Google Apps Script standard triggers
+                await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    cache: 'no-cache',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(userData)
+                });
+            } catch (err) {
+                console.log("Sheet Sync Error: ", err);
+            }
+        }
+
+        function initiateUPI() {
+            const upiLink = `upi://pay?pa=${UPI_ID}&pn=Vstar&am=${AMOUNT}&cu=INR`;
+            
+            // Log Payment Initiation to Sheet
+            sendToSheet("Payment Clicked (999)");
+
+            // Try to open UPI app
+            window.location.href = upiLink;
+
+            // Wait and show success screen
+            setTimeout(() => {
+                next(6);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
